@@ -1,0 +1,38 @@
+.admin-workspace{min-height:100vh;display:grid;grid-template-columns:240px minmax(0,1fr);background:var(--paper)}
+.admin-sidebar{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:25px 16px;background:var(--ink);color:var(--paper)}
+.admin-brand{display:block;padding:3px 10px 24px;color:var(--paper)}
+.admin-sidebar-caption{padding:10px;color:#c8cec7;font-size:9px;font-weight:700;letter-spacing:.18em}
+.admin-nav{display:grid;gap:5px}
+.admin-nav-link{width:100%;display:flex;align-items:center;gap:11px;padding:11px 12px;border:0;border-radius:12px;background:transparent;color:#d2d7d1;text-align:left;font-size:13px;transition:background .18s,color .18s}
+.admin-nav-link:hover,.admin-nav-link.active{background:#ffffff18;color:white}
+.admin-nav-link.active{box-shadow:inset 3px 0 var(--accent)}
+.admin-sidebar-bottom{display:grid;gap:5px;margin-top:auto}
+.admin-sidebar-bottom form{margin:0}
+.admin-main{min-width:0}
+.admin-page-header{position:sticky;top:0;z-index:20;display:flex;align-items:center;min-height:88px;padding:16px clamp(20px,4vw,50px);background:#f5f2ebed;border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}
+.admin-page-header small{color:var(--accent);font-size:9px;font-weight:700;letter-spacing:.18em}
+.admin-page-header h1{margin:4px 0 0;font:500 29px/1.1 'Playfair Display',serif}
+.admin-section-content{width:min(1180px,100%);margin:0 auto;padding:28px clamp(16px,4vw,50px) 55px}
+.admin-section-heading{font:500 26px 'Playfair Display';margin:30px 0 14px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.admin-overview-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.admin-overview-link{display:block;background:var(--white);border:1px solid var(--line);border-radius:18px;padding:18px;transition:transform .2s,box-shadow .2s}
+.admin-overview-link:hover{transform:translateY(-3px);box-shadow:0 12px 30px #202b2812}
+.admin-overview-link b{display:block;margin-top:12px;font:500 28px 'Playfair Display'}
+.admin-overview-link span{color:var(--muted);font-size:12px}
+.admin-overview-link svg{color:var(--accent)}
+.admin-section-intro{margin:0 0 22px;color:var(--muted);font-size:13px;line-height:1.7}
+.enquiry-list{display:grid;gap:13px}
+.enquiry-card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:20px}
+.enquiry-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.enquiry-card h2{margin:0;font:500 21px 'Playfair Display'}
+.enquiry-business{margin:5px 0;color:var(--accent);font-size:13px;font-weight:700}
+.enquiry-meta{display:flex;gap:8px 18px;flex-wrap:wrap;margin:12px 0;color:var(--muted);font-size:12px}
+.enquiry-meta a:hover{color:var(--accent);text-decoration:underline}
+.enquiry-message{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:13px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.enquiry-status-form{display:flex;gap:7px;align-items:center}
+.enquiry-status-form select{max-width:145px;border:1px solid var(--line);border-radius:999px;background:var(--paper);padding:8px 10px;font-size:11px}
+.admin-empty{padding:40px 20px;text-align:center;border:1px dashed var(--line);border-radius:18px;color:var(--muted)}
+@media(max-width:1000px){.admin-overview-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.admin-workspace{grid-template-columns:1fr}.admin-sidebar{position:sticky;top:0;z-index:30;height:auto;padding:12px;background:var(--ink)}.admin-brand{padding:3px 8px 10px}.admin-sidebar-caption{display:none}.admin-nav{display:flex;gap:5px;overflow-x:auto;padding-bottom:3px}.admin-nav-link{width:auto;flex:0 0 auto;padding:9px 10px;font-size:11px}.admin-sidebar-bottom{position:absolute;top:10px;right:12px;display:flex;margin:0}.admin-sidebar-bottom .admin-nav-link{font-size:0}.admin-sidebar-bottom .admin-nav-link svg{width:17px}.admin-page-header{position:static;min-height:72px}.admin-page-header h1{font-size:25px}.admin-section-content{padding-top:18px}}
+@media(max-width:520px){.admin-overview-links{grid-template-columns:1fr 1fr;gap:9px}.admin-overview-link{padding:14px}.admin-overview-link b{font-size:23px}.enquiry-card{padding:15px}.enquiry-card-head{flex-direction:column}.enquiry-status-form{width:100%}.enquiry-status-form select{max-width:none;flex:1}}

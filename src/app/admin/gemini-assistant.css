@@ -1,0 +1,27 @@
+.gemini-assistant{margin:24px 0 34px;padding:22px;background:#f8f6f0;border:1px solid var(--line);border-radius:22px}
+.gemini-assistant-heading{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.gemini-assistant-icon{width:42px;height:42px;display:grid;place-items:center;flex:0 0 auto;background:var(--ink);color:white;border-radius:14px}
+.gemini-assistant-heading h2{font:500 22px 'Playfair Display';margin:0}
+.gemini-assistant-heading p{margin:4px 0 0;color:var(--muted);font-size:12px}
+.gemini-key-settings{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:8px 12px;margin:0 0 15px;padding:13px;background:var(--white);border:1px solid var(--line);border-radius:14px}
+.gemini-key-settings label{min-width:0}
+.gemini-key-settings label>span{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:11px;font-weight:700}
+.gemini-key-settings input{display:block;width:100%;margin-top:6px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:12px 'DM Sans',sans-serif}
+.gemini-key-actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.gemini-key-actions button{display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}
+.gemini-key-settings>small{grid-column:1/-1;color:var(--muted);font-size:10px}
+.gemini-assistant-messages{display:flex;flex-direction:column;gap:10px;max-height:330px;overflow:auto;padding:3px 2px 12px}
+.gemini-message{max-width:min(90%,720px);padding:11px 14px;border-radius:15px;background:var(--white);font-size:13px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.gemini-message.user{align-self:flex-end;background:var(--ink);color:white;border-bottom-right-radius:5px}
+.gemini-message.assistant{align-self:flex-start;border:1px solid var(--line);border-bottom-left-radius:5px}
+.gemini-confirmation{margin:8px 0 12px;padding:15px;background:#f2eadf;border:1px solid #b28c5b66;border-radius:15px}
+.gemini-confirmation>b{font-size:13px}
+.gemini-confirmation p{margin:7px 0 13px;font-size:13px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.gemini-confirm-actions{display:flex;gap:9px;flex-wrap:wrap}
+.gemini-confirm-actions button{display:inline-flex;align-items:center;gap:7px}
+.gemini-assistant-error{margin:10px 0;color:#a04436;font-size:12px}
+.gemini-assistant-form{display:flex;align-items:flex-end;gap:10px}
+.gemini-assistant-form textarea{flex:1;min-width:0;resize:vertical;min-height:54px;border:1px solid var(--line);border-radius:14px;background:var(--white);padding:12px;color:var(--ink)}
+.gemini-assistant-form button{flex:0 0 auto}
+.gemini-assistant-note{display:block;margin-top:12px;color:var(--muted);font-size:11px;line-height:1.6}
+@media(max-width:560px){.gemini-assistant{padding:16px}.gemini-key-settings{grid-template-columns:1fr}.gemini-key-settings>small{grid-column:auto}.gemini-assistant-form{align-items:stretch;flex-direction:column}.gemini-assistant-form button{align-self:flex-end}.gemini-message{max-width:96%}}
