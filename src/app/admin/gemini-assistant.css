@@ -24,4 +24,16 @@
 .gemini-assistant-form textarea{flex:1;min-width:0;resize:vertical;min-height:54px;border:1px solid var(--line);border-radius:14px;background:var(--white);padding:12px;color:var(--ink)}
 .gemini-assistant-form button{flex:0 0 auto}
 .gemini-assistant-note{display:block;margin-top:12px;color:var(--muted);font-size:11px;line-height:1.6}
+.chatbot-settings{margin:18px 0 24px;padding:22px;background:#f8f6f0;border:1px solid var(--line);border-radius:22px}
+.chatbot-settings-heading h2{font:500 22px 'Playfair Display';margin:0}
+.chatbot-settings-heading p{margin:5px 0 17px;color:var(--muted);font-size:12px}
+.chatbot-instructions-label,.chatbot-api-label{display:block;margin-bottom:13px;color:var(--muted);font-size:12px;font-weight:700}
+.chatbot-instructions-label textarea,.chatbot-api-label input{display:block;width:100%;margin-top:7px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:13px 'DM Sans',sans-serif}
+.chatbot-instructions-label textarea{resize:vertical;line-height:1.6}
+.chatbot-api-label>span{display:flex;align-items:center;gap:6px}
+.chatbot-settings-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.chatbot-settings-actions button{display:inline-flex;align-items:center;gap:6px}
+.chatbot-key-status{margin:12px 0 0;color:var(--muted);font-size:11px}
+.chatbot-settings-success{display:flex;align-items:center;gap:5px;margin:10px 0 0;color:#28734b;font-size:12px}
 @media(max-width:560px){.gemini-assistant{padding:16px}.gemini-key-settings{grid-template-columns:1fr}.gemini-key-settings>small{grid-column:auto}.gemini-assistant-form{align-items:stretch;flex-direction:column}.gemini-assistant-form button{align-self:flex-end}.gemini-message{max-width:96%}}
+@media(max-width:560px){.chatbot-settings{padding:16px}}

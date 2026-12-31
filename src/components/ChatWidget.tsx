@@ -30,8 +30,11 @@ export default function ChatWidget() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Chat is temporarily unavailable.");
       setMessages(prev => [...prev, { role: "assistant", content: data.reply }]);
-    } catch {
-      setMessages(prev => [...prev, { role: "assistant", content: "Sorry, I couldn't connect just now. Please use the enquiry form and the HOPE team can follow up." }]);
+    } catch (error) {
+      const message = error instanceof Error && error.message !== "Failed to fetch"
+        ? error.message
+        : "Sorry, I couldn't connect just now. Please use the enquiry form and the HOPE team can follow up.";
+      setMessages(prev => [...prev, { role: "assistant", content: message }]);
     } finally { setBusy(false); }
   }
   return <>

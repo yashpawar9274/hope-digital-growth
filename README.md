@@ -23,12 +23,13 @@ Next.js App Router + TypeScript + Supabase + OpenAI chatbot.
 ## Setup
 1. Create a Supabase project.
 2. In Supabase SQL Editor, run `supabase/schema.sql`.
-   If the database already has partner listings, run `supabase/migrations/20261228_partner_work_details.sql` to add map/work fields, attached portfolio items and their public-read policies.
+   For an existing database, run `supabase/migrations/20261230_chatbot_settings.sql`; if it also has partner listings, run `supabase/migrations/20261228_partner_work_details.sql`.
 3. Copy `.env.example` to `.env.local` and fill in:
    - `NEXT_PUBLIC_SUPABASE_URL`
    - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
    - `SUPABASE_SECRET_KEY` (server only; never expose this in browser code)
-   - `OPENAI_API_KEY`
+   - `OPENAI_API_KEY` (optional if an API key is saved through the admin dashboard)
+   - `CHAT_SETTINGS_ENCRYPTION_KEY` (required to save an API key in the admin dashboard; generate with `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`)
    - `OPENAI_MODEL` (default: `gpt-4.1-mini`)
    - `GEMINI_MODEL` (default: `gemini-helium`)
 4. Create an admin user in Supabase Dashboard → Authentication → Users (invite/create user with email and password).
@@ -49,6 +50,8 @@ The SQL creates a public `portfolio` bucket with 250 MB per-object limit and ima
 - Website submissions are stored in `public.enquiries`; authorized admins can review contact details and update each enquiry's status at `/admin/enquiries`.
 - Add CAPTCHA/rate limiting to public enquiry and AI chat endpoints before high-traffic production launch.
 - Set sensible OpenAI usage limits and monitor API costs.
+- Configure the public chatbot's instructions and encrypted OpenAI key at `/admin/assistant`. The encryption key must be configured on the server before saving an API key; never rotate it without first replacing any encrypted key saved in the dashboard.
+- The public chatbot retrieves matching published portfolio and partner records from Supabase as context for its OpenAI responses. Keep those records accurate; unpublished entries are not included.
 - Enter the Gemini API key in the admin assistant panel. It is kept in that browser tab's session storage and sent to the authenticated server endpoint for Gemini requests. It is not saved in the project or database. The optional `GEMINI_API_KEY` server environment variable can be used instead.
 - The admin Gemini assistant can manage portfolio and partner records only. It never reads enquiries, auth data or credentials, and requires confirmation before changes. Local media files still need to be uploaded through the existing media upload form.
 - Configure Supabase Auth site URL and redirect URLs for localhost and production domain.
