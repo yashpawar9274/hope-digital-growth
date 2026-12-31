@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { MessageCircle, X, Send, Sparkles } from "lucide-react";
+import { track } from "@vercel/analytics";
 
 type Message = { role: "user" | "assistant"; content: string };
 export default function ChatWidget() {
@@ -25,12 +26,19 @@ export default function ChatWidget() {
     if (!text || busy) return;
     const next = [...messages, { role: "user" as const, content: text }];
     setMessages(next); setInput(""); setBusy(true);
+    track("chat_message_sent");
+    let failureStatus="network";
     try {
       const res = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: next.slice(-10) }) });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Chat is temporarily unavailable.");
+      if (!res.ok) {
+        failureStatus=String(res.status);
+        throw new Error(data.error || "Chat is temporarily unavailable.");
+      }
+      track("chat_reply_success");
       setMessages(prev => [...prev, { role: "assistant", content: data.reply }]);
     } catch (error) {
+      track("chat_reply_error", { status: failureStatus });
       const message = error instanceof Error && error.message !== "Failed to fetch"
         ? error.message
         : "Sorry, I couldn't connect just now. Please use the enquiry form and the HOPE team can follow up.";
@@ -38,8 +46,8 @@ export default function ChatWidget() {
     } finally { setBusy(false); }
   }
   return <>
-    {!open && showNudge && <button className="chat-nudge" onClick={() => setOpen(true)}><b>Hello! Hi there 👋</b>How can I help you with your growth goals?</button>}
-    <button className="chat-launcher" aria-label={open ? "Close chat" : "Open chat"} onClick={() => { setOpen(v => !v); setShowNudge(false); }}>
+    {!open && showNudge && <button className="chat-nudge" onClick={() => { track("chat_open", { placement: "welcome_nudge" }); setOpen(true); setShowNudge(false); }}><b>Hello! Hi there 👋</b>How can I help you with your growth goals?</button>}
+    <button className="chat-launcher" aria-label={open ? "Close chat" : "Open chat"} onClick={() => { if (!open) track("chat_open", { placement: "launcher" }); setOpen(!open); setShowNudge(false); }}>
       {open ? <X size={23}/> : <MessageCircle size={24}/>}
     </button>
     {open && <section className="chat-window" aria-label="HOPE website assistant">

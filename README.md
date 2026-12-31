@@ -23,7 +23,7 @@ Next.js App Router + TypeScript + Supabase + OpenAI chatbot.
 ## Setup
 1. Create a Supabase project.
 2. In Supabase SQL Editor, run `supabase/schema.sql`.
-   For an existing database, run `supabase/migrations/20261230_chatbot_settings.sql`; if it also has partner listings, run `supabase/migrations/20261228_partner_work_details.sql`.
+   For an existing database, run `supabase/migrations/20261230_chatbot_settings.sql`, `supabase/migrations/20261231_clarify_campaign_captions.sql`, and `supabase/migrations/20261231_public_api_rate_limits.sql`; if it also has partner listings, run `supabase/migrations/20261228_partner_work_details.sql`.
 3. Copy `.env.example` to `.env.local` and fill in:
    - `NEXT_PUBLIC_SUPABASE_URL`
    - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
@@ -48,7 +48,7 @@ The SQL creates a public `portfolio` bucket with 250 MB per-object limit and ima
 - Do not enable public write policies on portfolio tables or storage.
 - The admin allowlist is separate from Supabase Auth: being able to sign in does not automatically grant dashboard access.
 - Website submissions are stored in `public.enquiries`; authorized admins can review contact details and update each enquiry's status at `/admin/enquiries`.
-- Add CAPTCHA/rate limiting to public enquiry and AI chat endpoints before high-traffic production launch.
+- Chat and enquiry requests use a database-backed per-IP rate limiter. Apply `supabase/migrations/20261231_public_api_rate_limits.sql` before deploying this version; API keys and raw IP addresses are not stored in the limiter table. CAPTCHA may provide additional protection for high-traffic deployments.
 - Set sensible OpenAI usage limits and monitor API costs.
 - Configure the public chatbot's instructions and encrypted OpenAI key at `/admin/assistant`. The encryption key must be configured on the server before saving an API key; never rotate it without first replacing any encrypted key saved in the dashboard.
 - The public chatbot retrieves matching published portfolio and partner records from Supabase as context for its OpenAI responses. Keep those records accurate; unpublished entries are not included.

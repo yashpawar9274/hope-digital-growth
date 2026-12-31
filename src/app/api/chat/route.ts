@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { agencyContext } from "@/lib/content";
 import { decryptChatApiKey } from "@/lib/chatbot-settings";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { checkPublicRateLimit } from "@/lib/public-rate-limit";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -67,6 +68,9 @@ export async function POST(request: Request) {
     }
     if (!messages.some(message => message.role === "user" && message.content.trim())) {
       return NextResponse.json({ error: "Please enter a message." }, { status: 400 });
+    }
+    if (!await checkPublicRateLimit(request, "chat", 12, 900)) {
+      return NextResponse.json({ error: "Too many chat messages. Please wait a little before trying again." }, { status: 429, headers: { "Retry-After": "900" } });
     }
 
     const admin = createAdminClient();
